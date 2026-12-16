@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRON JARVIS 2.0</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#07111f;color:#00eaff;
+  font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:25px;font-size:25px;font-weight:bold}
+.circle{
+  width:190px;height:190px;border:3px solid #00eaff;
+  border-radius:50%;margin:45px auto;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 30px #00eaff;
+  font-size:25px;animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  50%{box-shadow:0 0 55px #008cff}
+}
+button{
+  background:#00cfff;color:#00111f;border:0;
+  padding:14px 22px;border-radius:25px;
+  margin:8px;font-size:16px;font-weight:bold;
+}
+#chat{
+  margin:25px auto;padding:15px;
+  width:90%;max-width:500px;min-height:100px;
+  border:1px solid #00eaff;border-radius:12px;
+  color:white;text-align:left;overflow-wrap:anywhere;
+}
+input{
+  padding:13px;width:65%;border-radius:20px;
+  border:1px solid #00eaff;background:#102238;color:white;
+}
+</style>
+</head>
+<body>
+
+<header>⚡ ULTRON JARVIS 2.0 ⚡</header>
+
+<div class="circle">JARVIS</div>
+
+<h3>YOUR PERSONAL AI ASSISTANT</h3>
+
+<button onclick="listen()">🎤 SPEAK</button>
+<button onclick="speak('Hello Rahul, I am Jarvis')">🔊 TEST VOICE</button>
+
+<div id="chat">Hello Rahul! JARVIS is ready.</div>
+
+<input id="msg" placeholder="Type your command">
+<button onclick="send()">SEND</button>
+
+<script>
+function speak(text){
+ let speech=new SpeechSynthesisUtterance(text);
+ speech.lang="en-IN";
+ speechSynthesis.speak(speech);
+}
+
+function listen(){
+ const Recognition=window.SpeechRecognition||
+ window.webkitSpeechRecognition;
+ if(!Recognition){
+  alert("Voice recognition is not supported in this browser.");
+  return;
+ }
+ let rec=new Recognition();
+ rec.lang="en-IN";
+ rec.onresult=e=>{
+  document.getElementById("msg").value=
+  e.results[0][0].transcript;
+  send();
+ };
+ rec.start();
+}
+
+function send(){
+ let input=document.getElementById("msg");
+ let text=input.value.trim();
+ if(!text)return;
+ document.getElementById("chat").innerText=
+ "You: "+text+"\nJARVIS: Hello Rahul! Your command received.";
+ speak("Hello Rahul. Your command received.");
+ input.value="";
+}
+</script>
+
+</body>
+</html>
